@@ -19,6 +19,7 @@ const typeName=item=>typeLabels[item.type_code]||item.type_name;
 const examples=[...document.querySelectorAll('[data-places]')];
 const initialNames=['불국사','해운대해수욕장','설악산','첨성대','오죽헌','광안리해수욕장','대릉원','경포호','속초해수욕장','경주월드','석굴암'];
 const views=['experience','evaluation','about'];
+const siteTitle = document.title;
 function showPage(){
   const hash=location.hash.slice(1);
   if(hash==='content'){$('content').focus();return;}
@@ -28,7 +29,7 @@ function showPage(){
     if(link.hash==='#'+view)link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
-  document.title=$(view).querySelector('h1').textContent+' | 다음 여행';
+  document.title = view === 'experience' ? siteTitle : $(view).querySelector('h1').textContent + ' | ' + siteTitle;
   closeChoices();
   if(hash==='credits'){
     $('credits').open=true;

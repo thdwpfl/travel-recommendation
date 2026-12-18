@@ -1,4 +1,4 @@
-# 다음 여행 · 동부권 관광지 추천
+# 공정성 기반 개인 맞춤형 관광지 추천 시스템
 
 [관광지 추천 사이트 열기](https://thdwpfl.github.io/travel-recommendation/)
 

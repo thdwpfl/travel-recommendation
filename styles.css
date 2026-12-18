@@ -27,11 +27,11 @@ main:focus,#comparison-title:focus{outline:0}
 header{border-bottom:1px solid var(--line)}
 .mast,.logo,nav,nav a,.foot,.section-head,.intro,.bar,.searchbox,.meta,#selection,#selected-places,.filters,.chip,.rec{display:flex;align-items:center}
 .mast,.intro,.meta,.foot,.rec{justify-content:space-between}
-.mast{height:80px}
+.mast{height:80px;gap:20px}
 .logo,nav a{color:var(--ink);text-decoration:none}
-.logo{gap:10px;font-size:1.42rem;letter-spacing:-.065em;font-weight:800;white-space:nowrap}
-.logo img{width:38px;height:auto}
-nav{gap:2.3rem;height:100%}
+.logo{gap:10px;font-size:1.35rem;letter-spacing:-.045em;font-weight:750;line-height:1.35;text-wrap:balance}
+.logo img{width:38px;height:auto;flex:none}
+nav{gap:2.3rem;height:100%;flex:none}
 nav a{position:relative;height:100%;font-size:1rem;font-weight:550;color:var(--muted)}
 nav a[aria-current],nav a:hover{color:var(--blue);font-weight:700}
 nav a[aria-current]:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--blue)}
@@ -170,7 +170,9 @@ footer{border-top:1px solid var(--line)}
 }
 @media(max-width:690px){
   .wrap{width:calc(100% - 40px)}.view{padding-block:34px 40px}
-  .mast{height:64px}nav{gap:16px}nav a{font-size:.88rem}
+  .mast{height:auto;display:block;padding-top:14px}
+  .logo{font-size:1.12rem}
+  nav{height:46px;gap:24px}nav a{font-size:.94rem}
   h1{font-size:1.87rem}h2{font-size:1.25rem}
   .intro{margin-bottom:20px}.intro p,.lead{margin-top:12px;line-height:1.62}
   .stamp{display:none}
@@ -205,8 +207,8 @@ footer{border-top:1px solid var(--line)}
 }
 @media(max-width:490px){
   .wrap{width:calc(100% - 32px)}
-  .logo{font-size:1.09rem;gap:5px}.logo img{width:27px}
-  nav{gap:13px}nav a{font-size:.875rem;letter-spacing:-.05em}
+  .logo{font-size:clamp(1rem,4.4vw,1.09rem);gap:7px}.logo img{width:27px}
+  nav{gap:20px}nav a{font-size:.9rem;letter-spacing:-.035em}
   .bar select{width:7.95rem;padding-left:8px;padding-right:21px;background-position:right 5px center}
   #browse{display:none}.searchbox{padding-inline:9px 6px}
   .place-option{gap:9px;padding-inline:13px}.place-option small{font-size:.83rem}
@@ -216,7 +218,7 @@ footer{border-top:1px solid var(--line)}
   .photos button{gap:13px}
 }
 @media(max-width:359px){
-  .mast{height:auto;display:block;padding:13px 0 0}nav{height:42px;gap:24px}
+  nav{height:42px}
   .metrics{table-layout:fixed}.metrics td{white-space:normal}.metrics th:first-child{width:28%}
   .bar select{width:7.35rem}
 }
