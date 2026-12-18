@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="좋아했던 동부권 관광지를 고르고 공정성 조정 전후의 추천 순위를 비교합니다. KAIST AI-DEP 관광지 추천 연구.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>동부권 관광지 추천 | 다음 여행</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="engine.js" defer></script>
+  <script src="app.js?v=4" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">본문 바로가기</a>
+<header>
+  <div class="wrap mast">
+    <a class="logo" href="#experience"><img src="mark.svg" width="40" height="36" alt="">다음 여행</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#experience" aria-current="page">관광지 추천</a>
+      <a href="#evaluation">실험 결과</a>
+      <a href="#about">연구 소개</a>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap" tabindex="-1">
+  <noscript>관광지 검색과 추천 비교를 사용하려면 자바스크립트를 켜 주세요.</noscript>
+  <section id="experience" class="view" aria-labelledby="main-title">
+    <div class="intro">
+      <div>
+        <h1 id="main-title">동부권 관광지 추천</h1>
+        <p>좋았던 장소를 한 곳 이상 골라 공정성 조정 전후의 추천을 비교하세요.</p>
+      </div>
+      <svg class="stamp" viewBox="0 0 200 102" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.4">
+          <path d="M3 37q16 7 35 0t36 0t39 0M3 45q16 7 35 0t36 0t39 0M3 53q16 7 35 0t36 0t39 0M3 61q16 7 35 0t36 0t39 0"/>
+          <g transform="rotate(11 149 51)"><circle cx="149" cy="51" r="47" fill="white" stroke-width="2.5"/><circle cx="149" cy="51" r="43"/><circle cx="149" cy="51" r="28"/>
+            <path id="stamp-top" d="M114 53a35 35 0 0 1 70 0" stroke="none"/><path id="stamp-bottom" d="M110 49a39 39 0 0 0 78 0" stroke="none"/>
+            <g fill="currentColor" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="10.8">
+              <text letter-spacing="2.7"><textPath href="#stamp-top" startOffset="50%">동 부 권</textPath></text>
+              <text letter-spacing="1.9"><textPath href="#stamp-bottom" startOffset="50%">EAST KOREA</textPath></text>
+              <circle cx="113" cy="50" r="1.9"/><circle cx="185" cy="50" r="1.9"/>
+            </g>
+            <circle cx="158" cy="40" r="5" fill="currentColor"/>
+            <path d="M124 57l17-20 15 18 7-8 11 10M126 59h46m-40 5h33m-26 5h17" stroke-width="2" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="input-row">
+      <div id="picker" class="picker">
+        <div class="bar">
+          <label class="sr-only" for="type-filter">관광지 유형</label>
+          <select id="type-filter" disabled><option value="">전체 유형</option></select>
+          <div class="searchbox">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>
+            <label class="sr-only" for="search">관광지 이름 검색</label>
+            <input id="search" type="search" autocomplete="off" aria-controls="choices" placeholder="관광지 이름 검색" disabled>
+          </div>
+          <button type="button" id="browse" aria-controls="choices" aria-expanded="false" disabled>목록 보기</button>
+        </div>
+        <div id="choices" hidden>
+          <div class="meta"><span id="match-count" role="status"></span><button id="close-search" type="button">닫기</button></div>
+          <div id="search-results" aria-label="관광지 목록"></div>
+        </div>
+      </div>
+      <button id="recommend" class="primary" type="button" disabled>추천 비교하기</button>
+    </div>
+    <div id="selection" hidden>
+      <span id="selected-count"></span>
+      <div id="selected-places"></div>
+      <button id="clear" type="button">전체 해제</button>
+    </div>
+    <div id="messages">
+      <span id="status" role="status" aria-live="polite">추천 모델을 불러오는 중입니다.</span>
+      <progress id="load-progress" max="100" value="0" aria-label="추천 모델 준비"></progress>
+    </div>
+    <section id="examples">
+      <div class="section-head"><h2>지역별 예시</h2><span>사진을 누르면 두 장소를 선택한 결과가 바로 나옵니다.</span></div>
+      <div class="photos">
+        <button data-places="불국사|첨성대" type="button" disabled>
+          <span class="photo"><img src="scenery/gyeongju.jpg" width="960" height="492" alt=""></span>
+          <span class="caption"><strong>경주</strong><span>불국사 · 첨성대</span></span>
+        </button>
+        <button data-places="해운대해수욕장|광안리해수욕장" type="button" disabled>
+          <span class="photo"><img src="scenery/busan.jpg" width="960" height="541" alt=""></span>
+          <span class="caption"><strong>부산</strong><span>해운대해수욕장 · 광안리해수욕장</span></span>
+        </button>
+        <button data-places="설악산|속초해수욕장" type="button" disabled>
+          <span class="photo"><img src="scenery/sokcho.jpg" width="960" height="720" alt=""></span>
+          <span class="caption"><strong>속초</strong><span>설악산 · 속초해수욕장</span></span>
+        </button>
+      </div>
+    </section>
+    <section id="rankings" aria-labelledby="comparison-title" hidden>
+      <div class="section-head"><h2 id="comparison-title" tabindex="-1">추천 순위</h2><span id="comparison-note"></span></div>
+      <p class="note">선택한 장소는 순위에서 제외했습니다. 순위 변화는 기본 추천을 기준으로 표시합니다.</p>
+      <table class="ranks">
+        <thead><tr><th scope="col">순위</th><th scope="col">기본 추천</th><th scope="col">공정성 조정 후</th></tr></thead>
+        <tbody id="rank-body"></tbody>
+      </table>
+      <details><summary>유형별 추천 수</summary>
+        <table class="compact"><thead><tr><th>관광지 유형</th><th>기본 추천</th><th>공정성 조정 후</th></tr></thead><tbody id="type-body"></tbody></table>
+      </details>
+      <p class="note">순위는 예상 평점을 뜻하지 않습니다. 개인별 목록에서 보이는 변화와 전체 여행자의 <a href="#evaluation">집단별 편중</a>은 구분해서 봐야 합니다.</p>
+    </section>
+    <aside class="fieldnote">
+      <h2>두 추천의 차이</h2>
+      <p>기본 모델은 비슷한 관광지를 좋아한 여행자들의 기록으로 다음 여행지를 추천합니다. 조정 모델은 성별에 따라 특정 유형의 관광지가 추천되는 비율 차이도 줄이도록 학습했습니다.</p>
+      <p>두 모델 모두 성별을 입력받지 않습니다. 추천 편중과 정확도의 변화는 <a href="#evaluation">실험 결과</a>에서 확인할 수 있습니다.</p>
+    </aside>
+  </section>
+
+  <section id="evaluation" class="view" aria-labelledby="eval-title" hidden>
+    <h1 id="eval-title">실험 결과</h1>
+    <p class="lead">여행자마다 만족했던 장소 일부를 입력하고, 이후 높은 점수를 준 장소가 추천 상위 10곳에 얼마나 포함됐는지 확인했습니다. 아래 수치는 개인 추천과 별도로 집계한 결과입니다.</p>
+    <div class="filters">
+      <label>평가 자료<select id="eval-stage">
+        <option value="development_validation">모델 선택용 검증 자료</option>
+        <option value="cross_validation">학습 자료 교차검증</option>
+        <option value="exploratory_followup_test">기존 평가 자료 재검토</option>
+      </select></label>
+      <label>입력한 장소 수<select id="eval-support"><option value="1">1곳 (주요 조건)</option><option value="2">2곳</option><option value="3">3곳</option></select></label>
+      <label id="fold-label" hidden>교차검증 구간<select id="eval-fold"></select></label>
+    </div>
+    <p id="evaluation-provenance" class="note"></p>
+    <h2 id="evaluation-detail-title">추천 성능과 편중</h2>
+    <p id="evaluation-cohort" class="note" role="status"></p>
+    <table class="metrics">
+      <thead><tr><th scope="col">지표</th><th scope="col">기본 추천</th><th scope="col">조정 후</th><th scope="col">변화율</th></tr></thead>
+      <tbody id="metric-rows"></tbody>
+    </table>
+    <p id="evaluation-caveat" class="note"></p>
+    <aside class="finding">
+      <h3>주요 검증 결과의 한계</h3><p id="qualification-note">주요 검증 조건에서 통계적 불확실성이 남아 있습니다.</p>
+      <details><summary>통계 검증 방법</summary><p id="qualification-detail"></p></details>
+    </aside>
+    <section id="cv-summary" hidden>
+      <h3>교차검증 구간별 비교</h3>
+      <p id="cv-note" class="note"></p>
+      <div class="table-wrap"><table><caption>기본 모델 대비 조정 모델의 지표 비율</caption>
+        <thead><tr><th>구간</th><th>NDCG@10</th><th>Recall@10</th><th>DEE@10</th><th>평가 인원</th></tr></thead><tbody id="cv-ratios"></tbody>
+      </table></div>
+    </section>
+    <details><summary>성별 추천 성능과 유형별 노출 격차</summary>
+      <p>여성과 남성에게 추천한 목록에서 관광지 유형별 비중이 얼마나 다른지, 각 유형의 차이를 절댓값으로 합산했습니다. 이 노출 격차는 DEE와 다른 지표입니다.</p>
+      <table class="compact"><thead><tr><th>항목</th><th>기본 추천</th><th>조정 후</th></tr></thead><tbody id="details-table"></tbody></table>
+    </details>
+    <details><summary>평가 지표와 관광지 분류 기준</summary>
+      <p><strong>NDCG@10</strong>은 이후 만족한 장소가 추천 목록에서 얼마나 높은 순위에 있는지 나타냅니다. <strong>Recall@10</strong>은 이후 만족한 장소 중 상위 10곳에 포함된 비율입니다. 두 지표는 높을수록 좋습니다.</p>
+      <p><strong>DEE@10</strong>은 성별과 관광지 그룹을 조합한 네 집단을 비교합니다. 각 집단에서 추천 후보가 상위 10곳에 드는 비율과 전체 비율의 차이를 절댓값으로 더합니다. 작을수록 네 집단의 추천 비율이 전체 비율에 가깝습니다.</p>
+      <div id="group-description"></div>
+    </details>
+    <details><summary>평가 대상과 한계</summary>
+      <p id="coverage-note"></p>
+      <p>입력 수에 제한을 두지 않았지만 정량 평가는 1~3곳에 대해서만 진행했습니다. 미방문 장소는 선호 여부를 알 수 없습니다. 집단 간 차이만으로 개인의 선호나 차별의 원인을 판단할 수 없습니다.</p>
+    </details>
+  </section>
+  <section id="about" class="view" aria-labelledby="about-title" hidden>
+    <h1 id="about-title">연구 소개</h1>
+    <p class="lead">관광정보 서비스가 과거의 방문 패턴을 그대로 따르면 일부 이용자는 취향에 맞을 만한 다른 유형의 관광지를 놓칠 수 있습니다. 이 연구에서는 추천 정확도와 함께 성별에 따른 관광지 유형의 편중을 살펴봅니다.</p>
+    <div class="article-section"><h2>추천 방식</h2><div>
+      <p>가입 이력이 없는 사람에게도 추천할 수 있도록 영화 추천에 쓰인 fair-unseen-rec의 MultVAE 모델을 국내 여행 기록에 적용했습니다. 선택한 장소의 조합으로 다른 관광지의 선호 점수를 계산하고 이미 고른 곳을 제외한 상위 10곳을 보여 줍니다.</p>
+      <p>두 모델은 같은 데이터와 구조로 학습했습니다. 조정 모델의 학습 손실에만 추천 편중을 줄이는 DEE 항을 더했습니다. <span id="ensemble-note"></span></p>
+      <p>여행자의 성별은 공정성 학습과 집단별 평가에 사용했습니다. 이 사이트에서는 성별을 입력받지 않고, 고른 장소를 브라우저 안에서만 처리합니다.</p>
+    </div></div>
+    <div class="article-section"><h2>여행 기록</h2><div>
+      <p><a href="https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71778" target="_blank" rel="noopener noreferrer">AI Hub 국내 여행로그 데이터 동부권(2023)</a>에서 만족도 4점 이상인 방문을 좋아한 장소로 분류했습니다.</p>
+      <p id="split-note"></p><p id="data-counts"></p>
+    </div></div>
+    <div class="article-section"><h2>장소 선정 기준</h2><div>
+      <p>같은 관광지가 여러 이름으로 기록된 경우 주소와 좌표를 확인해 합쳤습니다. 주차장과 출입구 등 부대시설, 마트·편의점, 개별 식당과 카페, 일반 상점과 생활서비스 시설은 제외했습니다. 관광거리, 시장과 백화점, 관람·체험 시설은 포함했습니다. 용도가 불분명한 장소는 보류했습니다.</p>
+      <p>동부권 자료에 수록된 장소를 사용해 실제 행정구역 경계와 다를 수 있습니다. 이동 거리나 영업시간은 추천에 반영하지 않습니다.</p>
+    </div></div>
+    <div class="article-section"><h2>검증 범위</h2><div>
+      <p>현재 모델은 연구 시연용입니다. 주요 검증 조건에서 추천 편중이 줄었지만 사전에 정한 통계 기준을 충족하지 못했습니다. <a href="#evaluation">실험 결과와 평가 방법</a>에서 조건별 수치와 한계를 확인할 수 있습니다.</p>
+    </div></div>
+    <details id="credits"><summary>사진 출처</summary>
+      <p>Wikimedia Commons에 공개된 사진입니다. 화면 크기에 따라 사진의 일부만 표시됩니다. 각 사진에는 아래의 원래 이용 조건이 적용됩니다.</p>
+      <ul>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Cheomseongdae_Observatory_under_blue_sky_in_Gyeongju_South_Korea.jpg" target="_blank" rel="noopener noreferrer">경주 첨성대</a> · Basile Morin · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Gwangalli_Beach_and_Gwangan_Bridge_Busan.jpg" target="_blank" rel="noopener noreferrer">부산 광안리와 광안대교</a> · Masterhatch · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Ulsanbawi(rock)_울산바위.jpg" target="_blank" rel="noopener noreferrer">설악산 울산바위</a> · Tom Page · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+      </ul>
+    </details>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>KAIST · AI-DEP 관광지 추천 연구</span><span>선택한 장소는 저장하거나 전송하지 않습니다.</span><a href="#credits">사진 출처</a></div></footer>
+</body>
+</html>
